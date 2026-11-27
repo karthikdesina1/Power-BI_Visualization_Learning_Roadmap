@@ -1,79 +1,191 @@
-Power Query in Power BI — Text, Date & Number Functions
-Overview
-Power Query prepares raw data for analysis through repeatable cleaning, conversion, and transformation steps. Text, date, and number functions help create consistent datasets before loading them into a Power BI data model.
-1. Power Query Editor
-- Connect to data sources and preview tables.
-- Clean and transform columns.
+# 📊 Power Query in Power BI - Text, Date & Number Functions
+
+## 📌 Overview
+
+Power Query is a powerful data preparation and transformation tool in Microsoft Power BI. It helps convert messy raw data into clean, consistent, and analysis-ready datasets.
+
+Text, Date, and Number functions play an important role in data cleaning, transformation, reporting, and business analytics.
+
+---
+
+## 1. ⚙️ Power Query Editor
+
+Power Query Editor allows users to:
+
+- Connect to multiple data sources
+- Clean and transform raw data
+- Change column data types
+- Handle errors and missing values
+- Apply built-in transformation functions
+- Track transformations using Applied Steps
+- Load clean data into Power BI using Close & Apply
+
+---
+
+## 2. 🔤 Text Functions in Power Query
+
+Text functions are used to clean, modify, extract, and standardize textual data.
+
+| Function | Purpose | Input → Output |
+|---|---|---|
+| Text.Upper | Convert to uppercase | john doe → JOHN DOE |
+| Text.Lower | Convert to lowercase | SALES → sales |
+| Text.Trim | Remove surrounding spaces | " Alice " → "Alice" |
+| Text.Clean | Remove control characters | John#(lf)Doe → JohnDoe |
+| Text.Length | Count characters | PowerBI → 7 |
+| Text.Combine | Combine text values | John, Doe → John Doe |
+| Text.Start | Extract first N characters | Customer123, 4 → Cust |
+| Text.End | Extract last N characters | Invoice2026, 4 → 2026 |
+
+### Real-World Applications
+
+- Cleaning customer names
+- Removing unnecessary spaces
+- Standardizing text formats
+- Combining first and last names
+- Extracting product and invoice codes
+
+---
+
+## 3. 📅 Date Functions in Power Query
+
+Date functions help extract, modify, and analyze date-based information for time-based reporting.
+
+| Function | Purpose | Example Output |
+|---|---|---|
+| Date.Year | Extract year | 2025 |
+| Date.Month | Extract month number | 3 |
+| Date.Day | Extract day | 15 |
+| Date.MonthName | Return month name | March |
+| Date.WeekOfYear | Return week number | Based on week convention |
+| Date.AddDays | Add days | 15-Mar + 7 → 22-Mar |
+| Date.AddMonths | Add months | 15-Mar + 2 → 15-May |
+| Duration.Days | Extract days from a duration | 15-Mar − 1-Mar → 14 |
+
+### Real-World Applications
+
+- Monthly and quarterly sales reporting
+- Delivery duration calculations
+- Financial period analysis
+- Invoice due-date calculations
+- Time-based performance reporting
+
+---
+
+## 4. 🔢 Number Functions in Power Query
+
+Number functions help convert, calculate, round, and transform numerical values.
+
+| Function | Purpose | Input → Output |
+|---|---|---|
+| Number.FromText | Convert numeric text | "12,500" → 12500 |
+| Number.From | Convert compatible values | "250.75" → 250.75 |
+| Number.Round | Round to nearest value | 258.756, 2 → 258.76 |
+| Number.RoundUp | Round upward | 258.751, 2 → 258.76 |
+| Number.RoundDown | Round downward | 258.759, 2 → 258.75 |
+| Number.Abs | Return absolute value | -420 → 420 |
+| Number.IntegerDivide | Integer division | 17, 5 → 3 |
+| Number.Mod | Return remainder | 17, 5 → 2 |
+
+### Real-World Applications
+
+- Converting text-formatted sales into numbers
+- Rounding revenue and profit values
+- Managing inventory quantities
+- Performing financial calculations
+- Standardizing numerical data
+
+---
+
+## 5. 💻 Hands-On Power Query M Expressions
+
+### Clean and standardize customer names
+
+`Text.Upper(Text.Trim([Customer Name]))`
+
+### Extract year and month
+
+`Date.Year(Date.From([Order Date]))`
+
+`Date.MonthName(Date.From([Order Date]))`
+
+### Calculate delivery duration
+
+`Duration.Days(Date.From([Delivery Date]) - Date.From([Order Date]))`
+
+### Convert sales text into numbers
+
+`Number.FromText([Sales], "en-US")`
+
+### Round profit to two decimal places
+
+`Number.Round([Profit], 2)`
+
+---
+
+## 6. 🔄 Before and After Transformation
+
+| Field | Raw Data | Transformed Data |
+|---|---|---|
+| Customer Name | " john doe " | JOHN DOE |
+| Order Date | 15-Mar-2025 | Year: 2025 |
+| Month | 15-Mar-2025 | March |
+| Sales | "12,500" | 12500 (Number) |
+| Profit | -420.756 | -420.76 |
+| Customer Code | Customer123 | Cust |
+
+---
+
+## 7. ✅ Best Practices
+
 - Assign appropriate data types.
-- Handle errors and missing values.
-- Track transformations in Applied Steps.
-- Select Close & Apply to load changes.
-2. Text Functions
-M Function	Purpose	Input → Output
-Text.Upper	Uppercase	john doe → JOHN DOE
-Text.Lower	Lowercase	SALES → sales
-Text.Trim	Trim surrounding spaces	" Alice " → "Alice"
-Text.Clean	Remove control characters	John#(lf)Doe → JohnDoe
-Text.Length	Count characters	PowerBI → 7
-Text.Combine	Join text values	John, Doe → John Doe
-Text.Start	Extract first N characters	Customer123, 4 → Cust
-Text.End	Extract last N characters	Invoice2026, 4 → 2026
+- Standardize text formats.
+- Validate date and number conversions.
+- Use the correct locale when converting data.
+- Investigate missing values and conversion errors.
+- Replace nulls with zero only when business rules justify it.
+- Preserve numerical precision when necessary.
+- Use Text.Replace or Text.Remove for specific printable symbols.
 
+---
 
-Use cases: customer name standardization, removing unwanted spaces, combining names, and extracting product or invoice codes.
-3. Date Functions
-M Function	Purpose	Example Result
-Date.Year	Extract year	2025
-Date.Month	Extract month number	3
-Date.Day	Extract day	15
-Date.MonthName	Return month name	March
-Date.WeekOfYear	Return week number	Depends on week convention
-Date.AddDays	Add days	15-Mar-2025 + 7 → 22-Mar-2025
-Date.AddMonths	Add months	15-Mar-2025 + 2 → 15-May-2025
-Duration.Days	Days from a date difference	15-Mar minus 1-Mar → 14
+## 8. 📈 Business Benefits
 
+- Improved data quality
+- Accurate financial calculations
+- Consistent reporting
+- Faster data preparation
+- Reusable transformation steps
+- Reliable dashboards
+- Better business decision-making
 
-Use cases: monthly sales reports, delivery durations, due dates, and time-based reporting.
-4. Number Functions
-M Function	Purpose	Input → Output
-Number.FromText	Parse numeric text	"12,500" → 12500 (en-US)
-Number.From	Convert compatible values	"250.75" → 250.75
-Number.Round	Round to nearest	258.756, 2 → 258.76
-Number.RoundUp	Round upward	258.751, 2 → 258.76
-Number.RoundDown	Round downward	258.759, 2 → 258.75
-Number.Abs	Absolute value	-420 → 420
-Number.IntegerDivide	Integer quotient	17, 5 → 3
-Number.Mod	Remainder	17, 5 → 2
+---
 
+## 9. 🔄 Power Query Workflow
 
-Use cases: sales conversion, financial rounding, inventory quantities, and numerical calculations.
-5. Hands-On Practice: Power Query M
-Create custom columns or apply transformations with these expressions (adjust column names to match your data):
-Text.Upper(Text.Trim([Customer Name]))
-Date.Year(Date.From([Order Date]))
-Date.MonthName(Date.From([Order Date]))
-Duration.Days(Date.From([Delivery Date]) - Date.From([Order Date]))
-Number.FromText([Sales], "en-US")
-Number.Round([Profit], 2)
-6. Before and After Transformation
-Field	Raw Data	Clean Data
-Customer Name	" john doe "	JOHN DOE
-Order Date	15-Mar-2025	Year: 2025; Month: March
-Sales (Text)	"12,500"	12500 (Number)
-Profit	-420.756	-420.76
-Product Code	Customer123	Cust (first 4 characters)
+**Get Data → Transform Data → Apply Functions → Validate Data → Load Data → Build Reports**
 
+---
 
-7. Best Practices
-- Assign correct data types before calculations.
-- Use the appropriate locale when parsing numbers and dates.
-- Validate results and investigate conversion errors.
-- Replace nulls or errors with zero only when business rules justify it.
-- Preserve precision and signed values when needed.
-- Use Text.Replace or Text.Remove for specific printable symbols; Text.Clean removes control characters.
-8. Overall Workflow
-Get Data → Transform Data → Apply Functions → Validate → Load Data → Build Reports
-Key Takeaway
-Text functions standardize data, date functions support time-based reporting, and number functions enable numerical transformations. Together, they prepare reliable datasets for Power BI analysis.
-Tools & Concepts
-Microsoft Power BI | Power Query Editor | M Language | ETL | Data Cleaning | Data Transformation | Data Types | Business Intelligence
+## 🎯 Key Takeaway
+
+Text functions standardize information, date functions enable time-based analysis, and number functions support numerical transformations.
+
+Together, these functions help transform raw data into reliable, structured, and analysis-ready datasets for Power BI reporting.
+
+---
+
+## 🧰 Tools & Concepts Covered
+
+- Microsoft Power BI
+- Power Query Editor
+- Power Query M Language
+- Text Functions
+- Date Functions
+- Number Functions
+- Data Cleaning
+- Data Transformation
+- Data Types
+- ETL
+- Business Intelligence
+- Data Analytics
